@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashwin Kumar L | Hacker Terminal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #50ff91;
+      --muted: #75a886;
+      --background: #050a08;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center, #0b2115 0%, var(--background) 65%),
+        var(--background);
+      color: var(--green);
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    /* Subtle scan lines give the page a CRT-terminal feel. */
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      content: "";
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgb(0 0 0 / 20%) 4px
+      );
+    }
+
+    .terminal {
+      width: min(780px, calc(100% - 40px));
+      padding: 28px 32px 38px;
+      border: 1px solid rgb(80 255 145 / 32%);
+      border-radius: 10px;
+      background: rgb(3 12 7 / 84%);
+      box-shadow: 0 0 50px rgb(34 255 112 / 12%), inset 0 0 30px rgb(34 255 112 / 4%);
+      animation: appear 900ms ease-out both;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgb(80 255 145 / 18%);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); opacity: .75; }
+    .topbar span:last-child { margin-left: auto; }
+
+    .prompt {
+      margin: 28px 0 16px;
+      color: var(--muted);
+      font-size: clamp(13px, 2.5vw, 16px);
+    }
+
+    .prompt strong { color: var(--green); font-weight: 400; }
+
+    h1 {
+      min-height: 1.3em;
+      margin: 0;
+      color: #b8ffd0;
+      font-size: clamp(30px, 7vw, 62px);
+      letter-spacing: -.06em;
+      text-shadow: 0 0 12px rgb(80 255 145 / 65%), 0 0 34px rgb(80 255 145 / 30%);
+      overflow-wrap: anywhere;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: .55em;
+      height: .95em;
+      margin-left: .12em;
+      vertical-align: -.08em;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: blink 850ms steps(2, start) infinite;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+
+    .status::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      content: "";
+      box-shadow: 0 0 9px var(--green);
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink { to { visibility: hidden; } }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal" aria-label="Animated hacker-style name display">
+    <div class="topbar">
+      <i class="dot" aria-hidden="true"></i>
+      <i class="dot" aria-hidden="true"></i>
+      <i class="dot" aria-hidden="true"></i>
+      <span>SECURE TERMINAL</span>
+      <span>SESSION: ACTIVE</span>
+    </div>
+    <p class="prompt"><strong>ashwin@system</strong>:~$ identify --user</p>
+    <h1><span id="name"></span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="status">IDENTITY VERIFIED</p>
+  </main>
+
+  <script>
+    const name = "Ashwin Kumar L";
+    const output = document.querySelector("#name");
+    let index = 0;
+
+    function typeNextCharacter() {
+      if (index < name.length) {
+        output.textContent += name[index++];
+        window.setTimeout(typeNextCharacter, 105);
+      }
+    }
+
+    typeNextCharacter();
+  </script>
+</body>
+</html>
